@@ -20,6 +20,5 @@ analysis/frozen_programs/results/
 /private/
 /local/
 /.codex/
-/.claude/
 *.log
 /PUBLICATION_AUDIT.md
