@@ -1,32 +1,61 @@
 name: Verify published COR1 cubes
+
 on:
+  pull_request:
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   reproduce:
-    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'data-cubes-20080111-14-v1'
+    if: github.event_name != 'release' || github.event.release.tag_name == 'data-cubes-20080111-14-v1'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      BASELINE: ac647082f39b49408435d2980985379d9e93d4b5
+      RELEASE_TAG: data-cubes-20080111-14-v1
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: data-cubes-20080111-14-v1
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Verify the 13 frozen programs against the published commit
+        run: |
+          git diff --exit-code "$BASELINE" HEAD -- analysis/frozen_programs/
+          git show "${BASELINE}:checksums.sha256" |
+            awk '$2 ~ /^\.\/analysis\/frozen_programs\//' > "$RUNNER_TEMP/frozen.sha256"
+          test "$(wc -l < "$RUNNER_TEMP/frozen.sha256")" -eq 13
+          sha256sum --strict --check "$RUNNER_TEMP/frozen.sha256"
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - run: python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8 Pillow
-      - name: Download the public release assets and check SHA-256
+
+      - name: Download the published assets and verify their SHA-256 digests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download data-cubes-20080111-14-v1 --dir assets
-          (cd assets && sha256sum --check checksums.sha256)
-      - name: Compare frozen analyses against archived results
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir assets
+          git show "${BASELINE}:data/cor1-release/github_checksums.sha256" > "$RUNNER_TEMP/release.sha256"
+          test "$(wc -l < "$RUNNER_TEMP/release.sha256")" -eq 66
+          diff -u <(awk '{print $2}' "$RUNNER_TEMP/release.sha256" | LC_ALL=C sort) \
+                  <(find assets -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort)
+          (cd assets && sha256sum --strict --check "$RUNNER_TEMP/release.sha256")
+
+      - name: Replay eight frozen programs and compare their results
         run: |
-          python analysis/reproduction/replay.py assets ../cor1-validation --all
+          set -o pipefail
+          python analysis/reproduction/replay.py assets "$RUNNER_TEMP/cor1-validation" --all | tee "$RUNNER_TEMP/replay.log"
+          test "$(grep -c '^MATCH ' "$RUNNER_TEMP/replay.log")" -eq 8
+
+      - name: Verify the shifted-pair counts and effective width
+        run: |
           python analysis/reproduction/pair_counts.py data/spatial_expanding_pair_null.csv assets/pds_20080113_two_event_representation_pair_null.csv
-          python analysis/reproduction/width_aeff.py assets ../width-replay
+          python analysis/reproduction/width_aeff.py assets "$RUNNER_TEMP/width-replay"
