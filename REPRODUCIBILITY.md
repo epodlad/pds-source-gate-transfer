@@ -174,7 +174,7 @@ The cutoff is a model calculation using local gravity, temperature, mean particl
 
 ## 7. Appendix A.3 finite-sample check
 
-The calculation draws independent Gaussian travel-time deviations for 21 arrivals. Set the detection threshold using independent uniform phases. This independent numerical check uses 500,000 samples in each case and prints the threshold and four detection fractions. There are no observation files. Different seeds give slightly different final digits.
+The calculation draws independent Gaussian travel-time deviations for 21 arrivals. Set the detection threshold using independent uniform phases. The same code is in `analysis/additional/appendix_a3/power_check.py`. It uses 500,000 samples in each case and prints the threshold and four detection fractions. There are no observation files. Different seeds give slightly different final digits.
 
 ```bash
 python - <<'PY'
@@ -199,9 +199,8 @@ Expected threshold 0.3753. Expected fractions are approximately 0.810, 0.456, 0.
 
 ## 8. Additional analyses
 
-The additional tests use separate sources and input manifests. The directories below are relative to the supplementary source bundle. Sections 1–7 use the published releases.
+The additional analyses are in [`analysis/additional/`](analysis/additional/README.md). Each folder downloads its public inputs and checks their SHA-256 digests. They are separate from the frozen programs.
 
-- **Temperature and node spectra.** Keep the documented relative layout of `analysis/additional/streamer_diagnostics/`, including `code/`, its input index, header data and its requirements. From that directory: `python -m pip install -r requirements.txt`, `python code/fetch_inputs.py`, `python code/temperature.py`, `python code/background.py` and `OPENBLAS_NUM_THREADS=1 python code/nodes.py`. See `results/temperature_by_radius.csv` (T50) and `results/node_spectra.csv`. At 1.15 solar radii the total and flank-subtracted medians are 1.37 and 1.57 MK. No node spectrum survives the 84 comparisons.
-- **Cusp phase.** Use `exploratory_phase_cusp/` from the v350 package. The input is `cor1a_level0_fitpol_sector_15min.npz` and the times of the 12 strongest outer peaks are fixed. At 2.5 solar radii, the global p over delays of 0–360 min is 0.602 for the 80–130 min band and 0.611 for the 70–140 min band. From the script directory, run `python -I phase_test.py "$A/cor1a_level0_fitpol_sector_15min.npz" "$W/results/cusp_phase.json"` and read key `2.5_(80, 130)` from that file.
-- **Basal red-noise test.** This additional test fits a smooth spectral background and searches 30–180 min. It has a different statistic from the conditional AR(1) calculation in Appendix A.1. A public end-to-end command for this particular calculation is unavailable in the audited release. No local maximum is globally significant in the reported search.
-
+- **Temperature and node spectra.** From `analysis/additional/streamer_diagnostics/`: `python -m pip install -r requirements.txt`, `python code/fetch_inputs.py`, `python code/temperature.py`, `python code/background.py` and `OPENBLAS_NUM_THREADS=1 python code/nodes.py`. See `results/temperature_by_radius.csv` (T50) and `results/node_spectra.csv`. At 1.15 solar radii the total and flank-subtracted medians are 1.37 and 1.57 MK. No node spectrum survives the 84 comparisons.
+- **Cusp phase.** From `analysis/additional/phase_cusp/`, run `python -I phase_test.py "$A/cor1a_level0_fitpol_sector_15min.npz" "$W/results/cusp_phase.json"` and read key `2.5_(80, 130)`. The input is the public fitpol cube and the times of the 12 strongest outer peaks are fixed. At 2.5 solar radii, the global p over delays of 0–360 min is 0.602 for the 80–130 min band and 0.611 for the 70–140 min band.
+- **Basal red-noise test.** From `analysis/additional/red_noise/`: `python -m pip install -r requirements.txt` and `python exploratory_peak_test.py --inputs inputs --out exploratory_results --jobs 2`. The program downloads the east-limb cubes and paths and fits a smooth power-law-plus-white-noise background (Auchère et al. 2016), then searches 30–180 min. This statistic differs from the conditional AR(1) calculation in Appendix A.1. Local peaks appear near 42, 88 and 128 min (near 42 min at all three heights in the 171 Å streamer strip), but no peak is globally significant. `python verify_exploratory.py` runs the numerical checks.
