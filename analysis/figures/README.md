@@ -1,6 +1,6 @@
 # Rebuild the figures in Paper II
 
-Figure 1 is the authors’ hand-drawn schematic. Figures 2–11 are drawn with Python and Matplotlib. NumPy and SciPy handle numerical arrays, Pillow reads image rasters and PyMuPDF reads the original vector geometry and checks the finished PDFs.
+**Figure 1.** Schematic of the physical picture; its labels give values from the paper. Figures 2–11 are drawn with Python and Matplotlib. NumPy and SciPy handle numerical arrays, Pillow reads image rasters and PyMuPDF reads the original vector geometry and checks the finished PDFs.
 
 From the repository root, using Python 3.12:
 
@@ -13,7 +13,7 @@ The PDFs are written to `analysis/figures/figures/`. The builder checks page siz
 
 | Figure | Script | Input files | What is plotted |
 |---|---|---|---|
-| 1 | Hand drawn | None | Physical picture and an illustrative transport model |
+| 1 | No script supplied | None | Physical picture and an illustrative transport model |
 | 2 | `code/fig02.py` | `archived_exposures.csv`, `archived_phase_summary.json` | A and D include sketches. B–C use the 21 archived COR2 peaks. D reports the archived measurement separately. |
 | 3 | `code/fig03.py` | `observing_path.pdf` | The two original brightness rasters and vector paths for EUVI and COR1, with their coordinate scales. |
 | 4 | `code/fig04.py` | `height_power_ratio.csv`, `fig3_power_spectra.csv`, `stroke_171_spectra.csv` | A evaluates the radial cutoff equation. B plots the two saved height-ratio curves. C–D show the EUVI Fourier spectra. |

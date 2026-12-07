@@ -1,14 +1,14 @@
 # A Coronal Clock for Periodic Density Structures in the Solar Wind
 
-Can a rhythm at the base of a coronal streamer set the timing of density structures released into the slow solar wind? Paper II follows a streamer observed by STEREO-A on 11–14 January 2008. We test whether the density peaks seen by COR2 at three solar radii arrive at a preferred phase of the EUVI brightness variation at the base, after allowing for travel time. Between these heights, we use COR1 images to measure front motion and look for crossing fronts that could mark standing shocks.
+Periodic density structures (PDS) in the slow solar wind can pass a fixed point at intervals of about 90 or 120 min. What sets this interval? We test whether a rhythm at the base of a streamer can time their release. Paper II follows a streamer observed by STEREO-A on 11–14 January 2008. We ask whether the density peaks seen by COR2 at three solar radii arrive at a preferred phase of the EUVI brightness variation at the base, after allowing for travel time. Between these heights, we use COR1 images to measure front motion and look for crossing fronts that could mark standing shocks.
 
 ## Start here
 
-The original submission is preserved in the [version 1.0.0 source](https://github.com/epodlad/pds-source-gate-transfer/tree/v1.0.0) and its software DOI. For the revised paper, use the programs and tables in this checkout and the data releases below. All 13 frozen programs are byte-identical to commit `ac647082f39b49408435d2980985379d9e93d4b5`. Eight of them are replayed in the COR1 release check.
+The original submission is preserved in the [version 1.0.0 source](https://github.com/epodlad/pds-source-gate-transfer/tree/v1.0.0) and its software DOI. For the revised paper, use the programs and tables in this checkout and the data releases below. All 13 frozen programs are byte-identical to commit `ac647082f39b49408435d2980985379d9e93d4b5`. Eight of them are replayed in the COR1 release check. The top-level `checksums.sha256` is a historical file inventory. For current checks, follow [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 | Figure or result in the revised paper | Script or instructions | Scientific input |
 |---|---|---|
-| Fig. 1, physical picture | Hand-drawn schematic | Labels give values from the paper |
+| Fig. 1, physical picture | Schematic of the physical picture; its labels give values from the paper. | Figure 1 caption |
 | Figs. 2–4, experiment, path and basal spectra | [Figure scripts and input table](analysis/figures/README.md) | COR2 peak catalog, archived phase summary, EUVI brightness and COR1 sampling path |
 | Figs. 5–7, crossing fronts, width and native frames | [Figure scripts](analysis/figures/README.md) and [frozen replay](REPRODUCIBILITY.md) | COR1 Level 0.5 fitpol maps for Figs. 5–6 and native-pixel contrast for Fig. 7 |
 | Figs. 8–9, ray geometry and front speed | [Figure scripts](analysis/figures/README.md) | WISPR-I ray fits and COR1 native-pixel tracks |
