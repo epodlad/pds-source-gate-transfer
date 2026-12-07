@@ -39,7 +39,7 @@ C="$W/revision/AAS80409_revision/cor2_recovery"
 
 For Zenodo v1.3 (24604508), use `data/cor1-release/zenodo_checksums.sha256` to check all 65 downloads. Keep the two distributions in separate directories. Source archives and several packaging files differ. Use the named version DOI to retrieve a particular release. The concept DOI resolves to the current version.
 
-For [Zenodo v1.5 (24953787)](https://doi.org/10.5281/zenodo.24953787), run `md5sum` on each of the 67 downloads and compare the result with the MD5 listed for that file. The v1.3 list covers 64 unchanged files in v1.5. The replacement source snapshot is `pds-source-gate-transfer-3a66a57.zip`. To check the two new EUVI archives, extract `euvi-east-limb-v1_assets.zip` and `euvi-reconstruction-v1_derived.zip` into separate directories and run `sha256sum --check SHA256SUMS.txt` in each.
+For [Zenodo v1.5 (24953787)](https://doi.org/10.5281/zenodo.24953787), run `md5sum` on each of the 67 downloads and compare the result with the MD5 listed for that file. The v1.3 list covers 64 unchanged files in v1.5. The v1.5 file list includes the repository ZIP. The record description gives its Git commit. To check the two new EUVI archives, extract `euvi-east-limb-v1_assets.zip` and `euvi-reconstruction-v1_derived.zip` into separate directories and run `sha256sum --check SHA256SUMS.txt` in each.
 
 ## 2. Frozen COR1 results and control pairs
 
