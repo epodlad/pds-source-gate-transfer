@@ -10,7 +10,7 @@ This repository supports Paper II, *A Coronal Clock for Periodic Density Structu
 | The COR1 event maps, frozen node-order test and shifted-pair controls | [Reproduction steps](REPRODUCIBILITY.md) and [input manifest](data/cor1-release/input_paths.json) |
 | The EUVI periods, conditional noise test and historical phase result | [Reproduction steps](REPRODUCIBILITY.md) |
 | Each figure, including schematics and observation panels | [Figure inputs and scripts](figures/README.md) |
-| Supplementary tests of temperature, spectral power and cusp phase | [Reproduction steps](REPRODUCIBILITY.md) |
+| Additional tests: temperature, node spectra, red noise, cusp phase and Appendix A.3 | [Additional analyses](analysis/additional/README.md) |
 
 ## Observations
 
@@ -18,7 +18,7 @@ This repository supports Paper II, *A Coronal Clock for Periodic Density Structu
 |---|---|
 | EUVI 171 and 195 Å | East-limb brightness and path sensitivity. The additional temperature test combines both channels. |
 | COR1 L0/seq, nearest native detector pixel | Frame-by-frame X contrast and projected front speed. Each of the 352 triplets has three polarizer exposures. |
-| COR1 L0/seq, bilinearly sampled `fitpol` sector | Event maps, radial peak matching, frozen node timing and supplementary cusp-phase test. Both reductions start from SECCHI Level 0.5 exposures. COR1 Level 1 was used only for comparison. |
+| COR1 L0/seq, bilinearly sampled `fitpol` sector | Event maps, radial peak matching, frozen node timing and additional cusp-phase test. Both reductions start from SECCHI Level 0.5 exposures. COR1 Level 1 was used only for comparison. |
 | COR2 | 21 archived peak times at 3 solar radii, including the 12 strongest events. Public COR2 images also support an independently defined detection score. |
 | Helioviewer COR1-A, source 28 | Reconstruction of eight arrays in the historical transport map from uncalibrated 8-bit total brightness. |
 | WISPR-I, LASCO and COR2 | Projected ray geometry. The three WISPR-I exposures in Figure 7 come from the Level 3 archive on 18 January 2021. |
