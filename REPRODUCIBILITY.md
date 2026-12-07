@@ -18,7 +18,7 @@ python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8 requests
 python "$R/tests/validate_archive.py"
 ```
 
-For the Figure 5 vector-label update also install `pikepdf` in the rendering environment. The audited source commit is `ac647082f39b49408435d2980985379d9e93d4b5`. An archived run can use a separate checkout at that commit. Check the original 13 program digests and the set of filenames before running them.
+The audited source commit is `ac647082f39b49408435d2980985379d9e93d4b5`. An archived run can use a separate checkout at that commit. Check the original 13 program digests and the set of filenames before running them.
 
 ```bash
 git -C "$R" show ac647082f39b49408435d2980985379d9e93d4b5:checksums.sha256   | awk '$2 ~ /^\.\/analysis\/frozen_programs\//' > "$W/frozen.sha256"
@@ -204,3 +204,17 @@ The additional analyses are in [`analysis/additional/`](analysis/additional/READ
 - **Temperature and node spectra.** From `analysis/additional/streamer_diagnostics/`: `python -m pip install -r requirements.txt`, `python code/fetch_inputs.py`, `python code/temperature.py`, `python code/background.py` and `OPENBLAS_NUM_THREADS=1 python code/nodes.py`. See `results/temperature_by_radius.csv` (T50) and `results/node_spectra.csv`. At 1.15 solar radii the total and flank-subtracted medians are 1.37 and 1.57 MK. No node spectrum survives the 84 comparisons.
 - **Cusp phase.** From `analysis/additional/phase_cusp/`, run `python -I phase_test.py "$A/cor1a_level0_fitpol_sector_15min.npz" "$W/results/cusp_phase.json"` and read key `2.5_(80, 130)`. The input is the public fitpol cube and the times of the 12 strongest outer peaks are fixed. At 2.5 solar radii, the global p over delays of 0–360 min is 0.602 for the 80–130 min band and 0.611 for the 70–140 min band.
 - **Basal red-noise test.** From `analysis/additional/red_noise/`: `python -m pip install -r requirements.txt` and `python exploratory_peak_test.py --inputs inputs --out exploratory_results --jobs 2`. The program downloads the east-limb cubes and paths and fits a smooth power-law-plus-white-noise background (Auchère et al. 2016), then searches 30–180 min. This statistic differs from the conditional AR(1) calculation in Appendix A.1. Local peaks appear near 42, 88 and 128 min (near 42 min at all three heights in the 171 Å streamer strip), but no peak is globally significant. `python verify_exploratory.py` runs the numerical checks.
+
+
+## 9. Draw Figures 2–11 and check the node-passage result
+
+From the repository root in a Python 3.12 environment:
+
+```bash
+python -m pip install -r analysis/figures/requirements.txt
+python analysis/figures/code/build.py
+(cd analysis/additional/node_passage && python passage.py && python plot_passage.py)
+git diff --exit-code -- analysis/additional/node_passage/results/result.json analysis/additional/node_passage/results/controls.csv
+```
+
+The figure check writes the size, minimum text size, font embedding and metadata status of each PDF to `analysis/figures/checks/verification.csv`. The joint passage search finds 94 of 131 control windows at least as strong as event 9. [Figure inputs](analysis/figures/README.md) · [Passage test and input preparation](analysis/additional/node_passage/README.md)

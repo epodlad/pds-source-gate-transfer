@@ -19,6 +19,5 @@ analysis/frozen_programs/results/
 !.env.example
 /private/
 /local/
-/.codex/
 *.log
 /PUBLICATION_AUDIT.md

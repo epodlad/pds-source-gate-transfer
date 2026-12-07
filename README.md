@@ -4,13 +4,17 @@ This repository supports Paper II, *A Coronal Clock for Periodic Density Structu
 
 ## Start here
 
-| To reproduce | Start with |
-|---|---|
-| The 12-event catalog and Table 5 | [Event table](data/all12_events.csv) |
-| The COR1 event maps, frozen node-order test and shifted-pair controls | [Reproduction steps](REPRODUCIBILITY.md) and [input manifest](data/cor1-release/input_paths.json) |
-| The EUVI periods, conditional noise test and historical phase result | [Reproduction steps](REPRODUCIBILITY.md) |
-| Each figure, including schematics and observation panels | [Figure inputs and scripts](figures/README.md) |
-| Additional tests: temperature, node spectra, red noise, cusp phase and Appendix A.3 | [Additional analyses](analysis/additional/README.md) |
+The original submission is preserved in the [version 1.0.0 source](https://github.com/epodlad/pds-source-gate-transfer/tree/v1.0.0) and its software DOI. For the revised paper, use the programs and tables in this checkout and the data releases below. All 13 frozen programs are byte-identical to commit `ac647082f39b49408435d2980985379d9e93d4b5`. Eight of them are replayed in the COR1 release check.
+
+| Figure or result in the revised paper | Script or instructions | Scientific input |
+|---|---|---|
+| Fig. 1, physical picture | Hand-drawn schematic | Labels give values from the paper |
+| Figs. 2–4, experiment, path and basal spectra | [Figure scripts and input table](analysis/figures/README.md) | COR2 peak catalog, archived phase summary, EUVI brightness and COR1 sampling path |
+| Figs. 5–7, crossing fronts, width and native frames | [Figure scripts](analysis/figures/README.md) and [frozen replay](REPRODUCIBILITY.md) | COR1 Level 0.5 fitpol maps for Figs. 5–6 and native-pixel contrast for Fig. 7 |
+| Figs. 8–9, ray geometry and front speed | [Figure scripts](analysis/figures/README.md) | WISPR-I ray fits and COR1 native-pixel tracks |
+| Figs. 10–11, method schematics | [Figure scripts](analysis/figures/README.md) | Saved schematic geometry and the fixed example in Fig. 11 |
+| Table 5 and quantitative results | [Result index](RESULTS.md) and [reproduction commands](REPRODUCIBILITY.md) | [12-event table](data/all12_events.csv) and [release inputs](data/cor1-release/input_paths.json) |
+| Five exploratory tests | [Code, inputs and reference results](analysis/additional/README.md) | EUVI temperature, COR1 node spectra, basal red noise, cusp phase and [native-frame node passage](analysis/additional/node_passage/README.md) |
 
 ## Observations
 
@@ -21,7 +25,7 @@ This repository supports Paper II, *A Coronal Clock for Periodic Density Structu
 | COR1 L0/seq, bilinearly sampled `fitpol` sector | Event maps, radial peak matching, frozen node timing and additional cusp-phase test. Both reductions start from SECCHI Level 0.5 exposures. COR1 Level 1 was used only for comparison. |
 | COR2 | 21 archived peak times at 3 solar radii, including the 12 strongest events. Public COR2 images also support an independently defined detection score. |
 | Helioviewer COR1-A, source 28 | Reconstruction of eight arrays in the historical transport map from uncalibrated 8-bit total brightness. |
-| WISPR-I, LASCO and COR2 | Projected ray geometry. The three WISPR-I exposures in Figure 7 come from the Level 3 archive on 18 January 2021. |
+| WISPR-I, LASCO and COR2 | Projected ray geometry. The three WISPR-I exposures in Figure 8 come from the Level 3 archive on 18 January 2021. |
 
 Mission data are available for [EUVI](https://doi.org/10.48322/260z-fs61), [COR1](https://doi.org/10.48322/9fer-5m90), [COR2](https://doi.org/10.48322/qfy4-7q03) and [WISPR-I](https://wispr.nrl.navy.mil/data/rel/fits/L3/orbit07/20210118/).
 
