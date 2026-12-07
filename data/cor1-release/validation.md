@@ -6,6 +6,8 @@ BFF stands for Bandpass Frame Filtering. The panel-b code applies Gaussian smoot
 
 ## X-front contrast and ridge-width sensitivity
 
+Figure 8b in the original submission corresponds to Figure 6C in the revised paper.
+
 Both tests use the same 131 shifted pairs, with the later anchor 360 min after the earlier anchor. A control must meet the test statistic at both events in at least two reductions. The contrast test measures the coherent X contrast. The ridge test measures the posterior probability for pattern speeds between 25 and 300 km/s. The p values below are raw empirical values with the plus-one correction.
 
 | Test | Image reductions | Control pairs matching or exceeding the observed pair | Raw p |
@@ -64,4 +66,4 @@ All array dimensions and finite-data masks agree. The archived transport map SHA
 
 The upstream frozen peak finder was also run on the separate Level-0 total- and polarized-brightness maps. It recovered the same primary peak radii for events 9 and 12. The node-order and expansion programs subsequently use those fixed nominal radii. The panel-b probabilities rely on both brightness products. The Helioviewer total-brightness sector alone cannot supply that test.
 
-Suggested sentence for the manuscript: “Reconstructing the archived COR1 input from Helioviewer JPEG2000 images reproduced all eight arrays of the original transport map exactly.”
+Reconstructing the archived COR1 input from Helioviewer JPEG2000 images reproduced all eight arrays of the original transport map exactly.

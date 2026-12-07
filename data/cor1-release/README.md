@@ -67,4 +67,4 @@ python hv-rerun/analyze_pds_nonlinear_transport_20080111_14.py
 python assets/compare_transport_maps.py assets/pds_20080111_14_nonlinear_transport_maps.npz hv-rerun/results/pds_20080111_14_nonlinear/pds_20080111_14_nonlinear_transport_maps.npz
 ```
 
-Each of the eight derived map arrays reproduces all finite values and missing pixels. The accompanying helioviewer_reconstruction_verification.json gives Pearson correlations, median signed differences and maximum absolute differences. The event-9 and event-12 node radii and Figure 8b require a separate Level-0 analysis with both total and polarized brightness. The same JSON lists the Level-0 rerun results.
+Each of the eight derived map arrays reproduces all finite values and missing pixels. The accompanying helioviewer_reconstruction_verification.json gives Pearson correlations, median signed differences and maximum absolute differences. The event-9 and event-12 node radii and Figure 8b of the original submission (Figure 6C in the revised paper) require a separate Level-0 analysis with both total and polarized brightness. The same JSON lists the Level-0 rerun results.
