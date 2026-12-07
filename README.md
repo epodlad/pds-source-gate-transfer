@@ -1,6 +1,6 @@
 # A Coronal Clock for Periodic Density Structures in the Solar Wind
 
-This repository supports Paper II, *A Coronal Clock for Periodic Density Structures in the Solar Wind: A Rhythm at the Streamer Base and Standing-Shock Candidates*. The study follows a streamer observed by STEREO-A on 11–14 January 2008. It compares EUVI brightness at the base with the arrival times of density peaks in COR2 and uses COR1 polarization sequences to measure front motion and crossing patterns.
+Can a rhythm at the base of a coronal streamer set the timing of density structures released into the slow solar wind? Paper II follows a streamer observed by STEREO-A on 11–14 January 2008. We test whether the density peaks seen by COR2 at three solar radii arrive at a preferred phase of the EUVI brightness variation at the base, after allowing for travel time. Between these heights, we use COR1 images to measure front motion and look for crossing fronts that could mark standing shocks.
 
 ## Start here
 
@@ -28,6 +28,8 @@ The original submission is preserved in the [version 1.0.0 source](https://githu
 | WISPR-I, LASCO and COR2 | Projected ray geometry. The three WISPR-I exposures in Figure 8 come from the Level 3 archive on 18 January 2021. |
 
 Mission data are available for [EUVI](https://doi.org/10.48322/260z-fs61), [COR1](https://doi.org/10.48322/9fer-5m90), [COR2](https://doi.org/10.48322/qfy4-7q03) and [WISPR-I](https://wispr.nrl.navy.mil/data/rel/fits/L3/orbit07/20210118/).
+
+For the LASCO/COR2 ray comparison on 13 November 2012 (14:00–22:00 UT), the [LASCO C2 archive](https://lasco-www.nrl.navy.mil/lz/level_05/121113/c2/) holds the images. Its [exposure list](https://lasco-www.nrl.navy.mil/lz/level_05/121113/c2/img_hdr.txt) gives the FITS filename and time for each frame. The [revision ZIP](https://github.com/epodlad/pds-source-gate-transfer/releases/download/data-cubes-20080111-14-v1/revision_code_and_tables.zip) includes the fitted positions in `fan_checks/archived_geometry.json`. The exact LASCO exposure used for the fit is undocumented.
 
 ## Releases
 
