@@ -1,6 +1,6 @@
 # Compact frozen data products
 
-The [Zenodo data version](https://doi.org/10.5281/zenodo.24953787) contains the 17 requested cubes and derived maps, including the separately named Helioviewer reconstruction.
+The [Zenodo data version](https://doi.org/10.5281/zenodo.24953787) contains 17 individual cube and map files, including the separately named Helioviewer reconstruction.
 
 This directory contains derived products, not raw STEREO/SECCHI FITS observations.
 
@@ -27,5 +27,3 @@ This directory contains derived products, not raw STEREO/SECCHI FITS observation
 - `spatial_expanding_pair_null.csv` — shifted-pair control table.
 - `spatial_expanding_posteriors.npz` — compact expansion posterior arrays.
 - `two_event_maps.npz` — compact Event 9 / Event 12 polar-map arrays used in the frozen analysis.
-
-The JSON/CSV/NPZ files contain no credentials, private correspondence, or raw mission FITS data.

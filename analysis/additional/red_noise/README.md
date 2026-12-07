@@ -8,18 +8,18 @@ Neither the streamer nor the neighbouring northern strip shows a significant pea
 
 ## Reproduce the analysis
 
-Unpack the ZIP. With Python 3.12 install the pinned packages and run the code from the unpacked directory:
+With Python 3.12, run these commands from `analysis/additional/red_noise/`.
 
 ```bash
 python -m pip install -r requirements.txt
 python exploratory_peak_test.py --inputs inputs --out exploratory_results --jobs 2
 ```
 
-The Python module exploratory_task1.py is the unchanged extraction code from the previous test. Only its data access, aperture geometry, brightness extraction, and Holm correction are reused. The two datacubes, centre curves, and static outline images are included in inputs/. Their SHA-256 digests and original links are in the extraction module. Missing inputs can be downloaded by that module. The supplied results use 4,095 draws per treatment and a deterministic seed. Rounding and the final digit of floating-point results can vary with platform.
+The test uses `exploratory_task1.py` for data access, aperture geometry, brightness extraction and the Holm correction. It downloads missing inputs to `inputs/` and checks all six SHA-256 digests (two cubes, two path tables and two outline images). The archived results use 4,095 draws per treatment and a deterministic seed. Rounding and the final digit of floating-point results can vary with platform.
 
 ## Measurements
 
-- Same input as the preceding exploratory study. Two 5° strips, one on the archived streamer path and one to its north. The northern centre is 5° north of the more northerly of the two historical streamer outlines at each height; the entire strip is outside in projection. Centre angles, in archive coordinates, are 159.18°, 160.51°, and 160.04° at 1.10, 1.15, and 1.20 solar radii. The streamer centre follows the separate archived path for each EUVI channel. Each strip averages 21 interpolated angular samples. Each radius is measured separately.
+- The test uses two 5° strips, one on the archived streamer path and one to its north. The northern centre is 5° north of the more northerly of the two historical streamer outlines at each height; the entire strip is outside in projection. Centre angles, in archive coordinates, are 159.18°, 160.51°, and 160.04° at 1.10, 1.15, and 1.20 solar radii. The streamer centre follows the separate archived path for each EUVI channel. Each strip averages 21 interpolated angular samples. Each radius is measured separately.
 - Two channels, two paths, three heights, hence 12 brightness series. Each series has 358 measured frames in 360 ten-minute slots from January 11 12:00 to January 14 00:00 UT (end exclusive). Isolated gaps at slots 72 and 216 were filled by linear interpolation. Brightness is exposure-normalized DN/s. Absolute Level 1 photometric calibration is unavailable. The comparison is conditional on these sightlines, this observing interval and these archived extractions.
 - Fit one straight line or one quadratic across the entire 60 hours, and subtract it. No running mean, target-frequency notch, or narrow-band filter is used. Compute each Fourier spectrum with either a periodic Hann or a periodic Tukey window (25% cosine taper). Power is a one-sided periodogram in (DN/s)²/mHz. No zero-padding is used to locate candidate peaks. The native frequency spacing is 0.00462963 mHz.
 
