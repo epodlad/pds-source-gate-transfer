@@ -35,7 +35,7 @@ For the LASCO/COR2 ray comparison on 13 November 2012 (14:00–22:00 UT), the [L
 
 - The [COR1 and analysis release](https://github.com/epodlad/pds-source-gate-transfer/releases/tag/data-cubes-20080111-14-v1) contains derived cubes, event maps, reference results and a revision ZIP with image-processing code and tables.
 - The [EUVI FITS release](https://github.com/epodlad/pds-source-gate-transfer/releases/tag/euvi-20080111-14-reconstruction-v1) includes six FITS archives and a manifest of 716 exposures. Use the [east-limb release](https://github.com/epodlad/pds-source-gate-transfer/releases/tag/euvi-20080111-14-east-limb-v1) for the registered streamer paths and diagnostic cubes.
-- Cite the [software version](https://doi.org/10.5281/zenodo.22087646) and the [derived-data version](https://doi.org/10.5281/zenodo.24604508). Each distribution has its own file inventory and checksums.
+- Cite the [software version](https://doi.org/10.5281/zenodo.22087646) and the [derived-data version](https://doi.org/10.5281/zenodo.24953787). Each distribution has its own file inventory and checksums.
 
 The archived EUVI result gives a phase-vector length of 0.066 for 21 arrivals at a delay of 107.3 min, with circular-shift p = 0.911. The original numerical phase series, the original continuous COR2 detection score and the original COR2 download site are unavailable. The input and result tables identify which quantities can be recalculated from exposures and which can be checked against archived values.
 
