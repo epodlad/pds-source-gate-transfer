@@ -4,6 +4,8 @@ Periodic density structures (PDS) in the slow solar wind can pass a fixed point 
 
 ## Start here
 
+Download the code and data for the revised paper: [Zenodo v1.5](https://doi.org/10.5281/zenodo.24953787).
+
 The original submission is preserved in the [version 1.0.0 source](https://github.com/epodlad/pds-source-gate-transfer/tree/v1.0.0) and its software DOI. For the revised paper, use the programs and tables in this checkout and the data releases below. All 13 frozen programs are byte-identical to commit `ac647082f39b49408435d2980985379d9e93d4b5`. Eight of them are replayed in the COR1 release check. The top-level `checksums.sha256` is a historical file inventory. For current checks, follow [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 | Figure or result in the revised paper | Script or instructions | Scientific input |
