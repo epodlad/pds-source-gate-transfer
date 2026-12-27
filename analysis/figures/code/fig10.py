@@ -32,6 +32,6 @@ def main():
         a.set_xlabel('time',size=7.15,labelpad=.6)
         a.set_ylabel('r',size=7.15,rotation=0,labelpad=2)
     label(f,4,209,'Arrows: time intervals between peaks at a fixed height.',size=7.4,color=BLUE)
-    label(f,4,222,'Table 5: Nₚₖ counts peaks matched in radius (within\n0.10 R☉) in both proxies — a chain in space.',size=7.4,linespacing=1.18)
+    label(f,4,222,'Table 2: Nₚₖ counts peaks matched in radius (within\n0.10 R☉) in both proxies — a chain in space.',size=7.4,linespacing=1.18)
     save(f,'fig10_train_sketch.pdf')
 if __name__=='__main__':main()
