@@ -25,7 +25,7 @@ def main():
     a.add_patch(Polygon([(32,19),(75,15),(220,17),(414,12),(414,27),(220,24),(75,28),(32,25)],
                         fc='#e4e6e5',ec='#929a9c',lw=.6))
     a.text(19,22,'Sun',ha='center',va='center',fontsize=7.3)
-    for x,head,tail in [(60,'EUVI  ·  1.10–1.20 R☉','rhythm at the base'),
+    for x,head,tail in [(60,'EUVI  ·  1.10–1.20 R☉','periodicity at the base'),
                           (209,'COR1  ·  1.5–3 R☉','X-shaped fronts and motion'),
                           (365,'COR2  ·  3 R☉','times of density peaks')]:
         a.plot([x,x],[13,30],color=INK,lw=1)
@@ -64,10 +64,10 @@ def main():
         c.annotate('',(right,.92),(left,.92),arrowprops=dict(arrowstyle='<->',color=col,lw=.75,mutation_scale=5,shrinkA=0,shrinkB=0))
         c.text((left+right)/2,1.04,str(d),color=col,ha='center',size=7.5,weight='bold' if i in (1,2) else 'normal')
     c.axvspan(tt[1],tt[3],facecolor='#e8f0f5',zorder=-2)
-    title(f,6,275,'D   Do the peaks arrive in step with the 80–130 min rhythm at the base?')
+    title(f,6,275,'D   Do the peaks arrive at a preferred phase of the 80–130 min periodicity at the base?')
     subtitle(f,6,288,'Phase sketches  ·  Each tick is a peak time shifted back by the travel time.')
-    for i,(loc,arr,col,text) in enumerate([(39,np.arange(1,6)*90+np.array([2,-3,1,4,-2]),BLUE,'In step'),
-                                          (255,np.array([62.,128.,231.,262.,301.,447.]),RED,'Out of step')]):
+    for i,(loc,arr,col,text) in enumerate([(39,np.arange(1,6)*90+np.array([2,-3,1,4,-2]),BLUE,'Same phase'),
+                                          (255,np.array([62.,128.,231.,262.,301.,447.]),RED,'Random phases')]):
         a=axat(f,loc,314,177,27);a.axis('off')
         x=np.linspace(0,540,1000);a.plot(x,np.cos(2*np.pi*x/90),color=INK,lw=1.0)
         yy=np.cos(2*np.pi*arr/90);a.vlines(arr,-1.6,yy,color=col,lw=.5,linestyles='dotted')
@@ -75,7 +75,7 @@ def main():
         lead=2 if i==0 else 4
         a.vlines(arr[lead],-1.6,yy[lead],color=col,lw=1.05)
         a.plot(arr[lead],yy[lead],'o',ms=5.1,mfc='white',mec=col,mew=1.05)
-        label(f,loc,301,['In step: arrivals cluster','Out of step: different phases'][i],size=7.5,weight='bold',color=col)
+        label(f,loc,301,['Same phase: arrivals cluster','Random phases: no clustering'][i],size=7.5,weight='bold',color=col)
         a.annotate(['near crest','falling side'][i],(arr[lead],yy[lead]),xytext=(7,4 if i==0 else 10),
                    textcoords='offset points',ha='left',size=7.0,color=col,
                    bbox=dict(fc='white',ec='none',pad=.3),arrowprops=dict(arrowstyle='-',lw=.5,color=col))
@@ -85,7 +85,7 @@ def main():
     for v in [0,.375,.5,1]:b.plot(v,0,'|',ms=6,color=INK,clip_on=False)
     b.plot(R,0,'o',color=RED,ms=4.4)
     label(f,39,364,f'R = {R:.3f}, p = {pvalue:.3f}  (21 peaks; delay {delay:.1f} min)',size=7.5,color=RED)
-    for k,tick,al in [(0,'0  out of step','left'),(.375,'0.375  ·  95% threshold','center'),(1,'1  all in step','right')]:
+    for k,tick,al in [(0,'0  random phases','left'),(.375,'0.375  ·  95% threshold','center'),(1,'1  all phases equal','right')]:
         label(f,39+k*393,387,tick,ha=al,size=7.4)
     save(f,'fig02_experiment.pdf')
 if __name__=='__main__':main()
