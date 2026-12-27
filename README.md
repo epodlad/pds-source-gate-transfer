@@ -1,6 +1,6 @@
 # A Coronal Clock for Periodic Density Structures in the Solar Wind
 
-Periodic density structures (PDS) in the slow solar wind can pass a fixed point at intervals of about 90 or 120 min. What sets this interval? We test whether a rhythm at the base of a streamer can time their release. Paper II follows a streamer observed by STEREO-A on 11–14 January 2008. We ask whether the density peaks seen by COR2 at three solar radii arrive at a preferred phase of the EUVI brightness variation at the base, after allowing for travel time. Between these heights, we use COR1 images to measure front motion and look for crossing fronts that could mark standing shocks.
+Periodic density structures (PDS) in the slow solar wind can pass a fixed point at intervals of about 90 or 120 min. What sets this interval? We test whether a periodic signal at the base of a streamer can time their release. Paper II follows a streamer observed by STEREO-A on 11–14 January 2008. We ask whether the density peaks seen by COR2 at three solar radii arrive at a preferred phase of the EUVI brightness variation at the base, after allowing for travel time. Between these heights, we use COR1 images to measure front motion and look for crossing fronts that could mark standing shocks.
 
 ## Start here
 
